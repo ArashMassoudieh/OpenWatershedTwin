@@ -156,6 +156,11 @@ let D, cur = 0, timer = null, member = null, obsCross = null, obsPeak = null;
 fetch("data.json").then((r) => r.json()).then((d) => { D = d; init(); });
 
 function init() {
+  // after the last replayed cycle, clock-only steps (15 min) until the last 2D map is ready: the forecast stays the
+  // last cycle's, only the time advances so the maps still computing appear when they would have finished
+  const last = D.cycles[D.cycles.length - 1], tl = Date.parse(last.cycle_utc);
+  const tr = Math.max(tl, ...D.jobs.flatMap((j) => Object.values(j.members).map((v) => Date.parse(v.ready_utc))));
+  for (let t = tl + 9e5; t < tr + 9e5; t += 9e5) D.cycles.push(Object.assign({}, last, { cycle_utc: new Date(t).toISOString(), clockOnly: true }));
   $("title").textContent = D.title || "Flood alert replay";
   $("subtitle").textContent = D.label + " · trigger: " + (D.trigger_label || (fmtN(D.threshold_cfs) + " cfs"));
   const o = D.obs.t.map((t, i) => [Date.parse(t), D.obs.cfs[i]]).filter((p) => p[1] != null);
@@ -180,7 +185,9 @@ function render() {
   if (!D) return;
   const cy = D.cycles[cur]; $("slider").value = cur;
   const T = Date.parse(cy.cycle_utc), Tobs = Date.parse(cy.data_utc);
-  $("cyclelabel").innerHTML = "Cycle <b>" + fmtT(T, { weekday: "short" }) + "</b> EDT · radar to " + fmtT(Tobs);
+  $("cyclelabel").innerHTML = cy.clockOnly
+    ? "Time <b>" + fmtT(T, { weekday: "short" }) + "</b> EDT · no later forecast cycle in this replay (forecast of " + fmtT(Tobs + 9e5) + ")"
+    : "Cycle <b>" + fmtT(T, { weekday: "short" }) + "</b> EDT · radar to " + fmtT(Tobs);
   const st = STATE[cy.state]; const b = $("badge"); b.textContent = st[0]; b.style.background = css(st[1]);
   const parts = [];
   if (obsCross) parts.push("<b>" + lead(obsCross - T) + "</b> the observed flood stage (" + fmtT(obsCross) + ")");

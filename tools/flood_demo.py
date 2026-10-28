@@ -10,7 +10,8 @@ is shown from the time its computation would have finished: the job's cycle time
 minutes (as measured, in submission order).
 
   flood_demo.py <replay_dir> --site sligo_maple --jobs <id> [<id> ...] --obs <usgs csv> --out <dir>
-               [--window 2025-07-19T06:00Z 2025-07-20T04:00Z] [--title "..."]
+               [--window 2025-07-19T06:00Z 2025-07-20T04:00Z] [--title "..."] [--jobs-dir <dir>]
+--jobs-dir reads the jobs from local copies (<dir>/<id>/status.json, <dir>/<id>/out/<product>) instead of the service.
 Writes <out>/data.json and <out>/maps/*.png; the page is web/demo/flood_demo.html (copied to <out>/index.html).
 """
 import argparse
@@ -64,6 +65,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--window", nargs=2, default=None)
     ap.add_argument("--title", default="")
+    ap.add_argument("--jobs-dir", type=Path, default=None, help="local job copies instead of the flood-map service")
     a = ap.parse_args()
     R = a.replay_dir.resolve()
     reg = json.loads((R / "sites.json").read_text())
@@ -105,16 +107,20 @@ def main():
     # ---- 2D jobs: maps from the service, ready at cycle time + model minutes
     jobs = []
     url = site["service"]["url"].rstrip("/")
+    if a.jobs_dir:
+        get = lambda jid, f=None: ((a.jobs_dir / jid / "status.json") if f is None else (a.jobs_dir / jid / "out" / f)).read_bytes()
+    else:
+        get = lambda jid, f=None: urllib.request.urlopen(f"{url}/jobs/{jid}" + ("" if f is None else f"/files/{f}"), timeout=60).read()
     for jid in a.jobs:
-        stt = json.loads(urllib.request.urlopen(f"{url}/jobs/{jid}", timeout=30).read())
+        stt = json.loads(get(jid))
         req_issue = pd.Timestamp(stt.get("issued_utc"))
         cyc_t = next((c["cycle_utc"] for c in cycles if pd.Timestamp(c["data_utc"]) == req_issue), iso(req_issue))
         ready = pd.Timestamp(cyc_t)
         mm = {}
         for m, prods in stt.get("products", {}).items():
             png = f"maps/{jid}_{m}.png"
-            (out / png).write_bytes(urllib.request.urlopen(f"{url}/jobs/{jid}/files/{prods['max_depth_png']}", timeout=60).read())
-            imp = json.loads(urllib.request.urlopen(f"{url}/jobs/{jid}/files/{prods['impacts']}", timeout=60).read())
+            (out / png).write_bytes(get(jid, prods["max_depth_png"]))
+            imp = json.loads(get(jid, prods["impacts"]))
             ready = ready + pd.Timedelta(minutes=float(imp.get("model_minutes", 0)))
             mm[m] = dict(png=png, impacts=imp, ready_utc=iso(ready), stage_ft=imp.get("gauge", {}).get("peak_stage_ft"))
         jobs.append(dict(id=jid, state=stt.get("state"), data_utc=iso(req_issue), cycle_utc=cyc_t, members=mm))
