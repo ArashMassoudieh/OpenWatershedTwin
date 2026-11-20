@@ -1,0 +1,51 @@
+{
+ "deployment": {
+  "name": "PaintBranch_live",
+  "port": 8203
+ },
+ "solver": {
+  "backend": "codegen",
+  "library": "../../../../build/kernels/PaintBranch_v3/build/libPaintTwin.so",
+  "dt0": 0.0005,
+  "parameters": {
+   "p_Ksat": 5.503347,
+   "p_Ksat_s": 0.005255893,
+   "p_imp": 0.9543937,
+   "p_Kc": 0.2381154,
+   "p_Kc2": 0.5143993,
+   "p_gwKl": 0.009093206,
+   "p_gwpor": 0.03773322,
+   "p_nch": 0.00954957,
+   "p_fr": 0.1448415,
+   "p_nsSy": 0.210801,
+   "p_nsK": 0.4974883
+  },
+  "parameter_set": "PROVISIONAL (until MCMC v4 ends): Paint Branch MCMC v4, best sample of 10016 (no. 9970, logp 15790.49); calib/WY1819v6_v4MCMC"
+ },
+ "forcing": {
+  "file": "forcing_map.json"
+ },
+ "viewer": {
+  "config": "../../viewer_config.json",
+  "web_dir": "web",
+  "observations_dir": "observations"
+ },
+ "runtime": {
+  "interval": "6hr",
+  "forecast_horizon": "7day",
+  "start_datetime": "2024-10-01T00:00:00Z",
+  "catch_up": true,
+  "data_latency": "1hr",
+  "check_interval": "15min",
+  "time_acceleration": 1,
+  "pre_cycle_command": "sh ../../../../tools/twin_feeds.sh PaintBranch",
+  "pre_cycle_timeout_s": 1800,
+  "state_variables": [],
+  "keep_debug_outputs": false
+ },
+ "observations": {
+  "save_interval": "1hr",
+  "noise_sigma": 0.0,
+  "noise_correlation_time": "6hr"
+ }
+}

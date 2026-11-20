@@ -1,0 +1,16 @@
+{
+ "parameters": {
+  "p_Ksat": 5.503347,
+  "p_Ksat_s": 0.005255893,
+  "p_imp": 0.9543937,
+  "p_Kc": 0.2381154,
+  "p_Kc2": 0.5143993,
+  "p_gwKl": 0.009093206,
+  "p_gwpor": 0.03773322,
+  "p_nch": 0.00954957,
+  "p_fr": 0.1448415,
+  "p_nsSy": 0.210801,
+  "p_nsK": 0.4974883
+ },
+ "parameter_set": "PROVISIONAL (until MCMC v4 ends): Paint Branch MCMC v4, best sample of 10016 (no. 9970, logp 15790.49); calib/WY1819v6_v4MCMC"
+}

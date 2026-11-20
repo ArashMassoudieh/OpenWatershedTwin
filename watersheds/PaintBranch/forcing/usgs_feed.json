@@ -1,0 +1,12 @@
+{
+ "output_dir": "../deployments/live/observations",
+ "days": 45,
+ "gages": {
+  "01649190": {
+   "zero_flow_gh_m": 0.33528
+  },
+  "01649150": {
+   "zero_flow_gh_m": 0.33528
+  }
+ }
+}

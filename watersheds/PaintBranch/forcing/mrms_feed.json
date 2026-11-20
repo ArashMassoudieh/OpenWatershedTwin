@@ -1,0 +1,15 @@
+{
+ "units_geojson": "../gis/subcatchments.geojson",
+ "unit_id_field": "id",
+ "weights_file": "mrms_weights.json",
+ "window_days": 30,
+ "mrms_scale": 1.1,
+ "openmeteo": {
+  "forecast_days": 10,
+  "scale": 1.0
+ },
+ "file_pattern": "rain_{id}.csv",
+ "cache_dir": "../../../cache/mrms_PaintBranch",
+ "output_dir": "../deployments/live/forcing",
+ "note": "mrms_scale provisional (1.1); set from tools/mrms_bias.py (AORC vs MRMS, Oct 2024-Sep 2025) after the backfill"
+}
