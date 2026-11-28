@@ -33,10 +33,12 @@ TWINS = [
                "Rock Creek twin. 95% parameter-uncertainty band from MCMC.",
          doc="TurkeyBranch/download/turkeybranch_model_description.pdf",
          zip="TurkeyBranch/download/TurkeyBranch_model.zip"),
-    dict(key="PaintBranch", name="Paint Branch", place="Montgomery County, MD", live=False, outlet="01649190",
+    dict(key="PaintBranch", name="Paint Branch", place="Montgomery County, MD", live=True, outlet="01649190",
          blurb="Piedmont Anacostia tributary with the Upper Paint Branch Special Protection Area. "
-               "Calibrated jointly on the College Park gage and the nested Colesville tributary gage.",
-         doc=None, zip=None),
+               "Final model: calibrated jointly on the College Park gage and the nested Colesville tributary "
+               "gage (WY2018-19), validated WY2020-25. 95% parameter-uncertainty band from MCMC.",
+         doc="PaintBranch/download/paintbranch_model_description.pdf",
+         zip="PaintBranch/download/PaintBranch_model.zip"),
 ]
 
 GAGE_COLOR = "#d9480f"

@@ -49,6 +49,10 @@
   "gw_segment": "the segment or storm drain the unit's groundwater discharges to",
   "gage": "gage id"
  },
+ "intervals": {
+  "label": "95% intervals",
+  "tooltip": "Darker shading: 95% parameter-uncertainty interval (2.5 to 97.5 percentiles of the model run with 200 parameter sets drawn from the calibration posterior, MCMC). Lighter shading, for streamflow and for stage at the gages: 95% prediction interval, which adds the model-structure, rainfall and measurement error estimated in the calibration (log-normal: standard deviation 0.52 of log flow and 0.22 of log stage at College Park, 0.60 and 0.13 at the Colesville tributary; 92-95% of the measured values fall inside it in the calibration (2017-2019) and validation (2019-2025) years, except tributary stage in validation, 66%, where the gage datum or channel changed after 2022). In the forecast it does not include the extra error of forecast rain. The model line uses the Levenberg-Marquardt (LM) calibrated parameter set."
+ },
  "rain_source": "P_{unit}",
  "gages": [
   {
@@ -62,14 +66,16 @@
      "source": "G31-TW:flow",
      "scale": 1.1574074e-05,
      "observed": "{gage}_flow.csv",
-     "chart_log": true
+     "chart_log": true,
+     "prediction_sd_log": 0.522
     },
     {
      "id": "H",
      "label": "Stage above zero flow",
      "unit": "m",
      "source": "G31:obs_depth",
-     "observed": "{gage}_stage.csv"
+     "observed": "{gage}_stage.csv",
+     "prediction_sd_log": 0.218
     }
    ]
   },
@@ -84,14 +90,16 @@
      "source": "G12-T12:flow",
      "scale": 1.1574074e-05,
      "observed": "{gage}_flow.csv",
-     "chart_log": true
+     "chart_log": true,
+     "prediction_sd_log": 0.6
     },
     {
      "id": "H",
      "label": "Stage above zero flow",
      "unit": "m",
      "source": "G12:obs_depth",
-     "observed": "{gage}_stage.csv"
+     "observed": "{gage}_stage.csv",
+     "prediction_sd_log": 0.133
     }
    ]
   }
@@ -415,7 +423,7 @@
      "map": true,
      "palette": "flow",
      "log": true,
-     "prediction_sd_log": 0.449,
+     "prediction_sd_log": 0.522,
      "chart_log": true
     },
     {

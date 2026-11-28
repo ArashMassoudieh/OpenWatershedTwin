@@ -1,16 +1,16 @@
 {
  "parameters": {
-  "p_Ksat": 5.503347,
-  "p_Ksat_s": 0.005255893,
-  "p_imp": 0.9543937,
-  "p_Kc": 0.2381154,
-  "p_Kc2": 0.5143993,
-  "p_gwKl": 0.009093206,
-  "p_gwpor": 0.03773322,
-  "p_nch": 0.00954957,
-  "p_fr": 0.1448415,
-  "p_nsSy": 0.210801,
-  "p_nsK": 0.4974883
+  "p_Ksat": 1.131789641,
+  "p_Ksat_s": 0.03011014813,
+  "p_imp": 0.9770152553,
+  "p_Kc": 0.2116806819,
+  "p_Kc2": 0.4947064726,
+  "p_gwKl": 0.01,
+  "p_gwpor": 0.03200600485,
+  "p_nch": 0.01004201278,
+  "p_fr": 0.267500435,
+  "p_nsSy": 0.1145597395,
+  "p_nsK": 0.7321580014
  },
- "parameter_set": "PROVISIONAL (until MCMC v4 ends): Paint Branch MCMC v4, best sample of 10016 (no. 9970, logp 15790.49); calib/WY1819v6_v4MCMC"
+ "parameter_set": "Paint Branch LM v4 final estimates (-logL -15801.4); calib/WY1819v6_v4LM/LM_output.txt. Ensemble: calib/WY1819v6_v4MCMC, steps >= 50: 14224 samples; 200 drawn (seed 1)"
 }
