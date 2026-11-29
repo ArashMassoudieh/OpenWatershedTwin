@@ -39,6 +39,13 @@ TWINS = [
                "gage (WY2018-19), validated WY2020-25. 95% parameter-uncertainty band from MCMC.",
          doc="PaintBranch/download/paintbranch_model_description.pdf",
          zip="PaintBranch/download/PaintBranch_model.zip"),
+    dict(key="WattsBranch", name="Watts Branch", place="Washington, DC and Prince George's County, MD", live=True,
+         outlet="01651800",
+         blurb="Coastal Plain Anacostia tributary with a stream restoration (2011-12) above the gage. "
+               "Calibrated on USGS 01651800 (WY2018-19). Provisional: the MCMC calibration is still running; "
+               "95% parameter-uncertainty band from the samples so far.",
+         doc="WattsBranch/download/wattsbranch_model_description.pdf",
+         zip="WattsBranch/download/WattsBranch_model.zip"),
 ]
 
 GAGE_COLOR = "#d9480f"

@@ -1,0 +1,60 @@
+{
+ "deployment": {
+  "name": "WattsBranch_live",
+  "port": 8204
+ },
+ "solver": {
+  "backend": "codegen",
+  "library": "../../../../build/kernels/WattsBranch_v3/build/libWattsTwin.so",
+  "dt0": 0.0005,
+  "parameters": {
+   "p_Ksat": 1.11683,
+   "p_Ksat_s": 0.023829696,
+   "p_imp": 0.32871988,
+   "p_Kc": 0.10597193,
+   "p_Kc2": 0.35945542,
+   "p_gwKl": 0.56060334,
+   "p_gwpor": 0.39988461,
+   "p_nch": 0.028088007,
+   "p_fr": 0.79498333,
+   "p_nsSy": 0.0087261425,
+   "p_nsK": 11.809667
+  },
+  "parameter_set": "Watts Branch LM v3b final estimates (-logL -7689.3); calib/WY1819v3_v3LMb/LM_last_accepted.txt. Ensemble: calib/WY1819v3_v4MCMC, steps >= 132: 7543 samples; 200 drawn (seed 1)",
+  "ensemble": {
+   "file": "ensemble.csv",
+   "threads": 8,
+   "quantiles": [
+    0.025,
+    0.975
+   ],
+   "label": "95% parameter-uncertainty band: 2.5-97.5 percentiles of 200 runs with posterior parameter sets (MCMC, provisional)"
+  }
+ },
+ "forcing": {
+  "file": "forcing_map.json"
+ },
+ "viewer": {
+  "config": "../../viewer_config.json",
+  "web_dir": "web",
+  "observations_dir": "observations"
+ },
+ "runtime": {
+  "interval": "6hr",
+  "forecast_horizon": "7day",
+  "start_datetime": "2024-10-01T00:00:00Z",
+  "catch_up": true,
+  "data_latency": "1hr",
+  "check_interval": "15min",
+  "time_acceleration": 1,
+  "pre_cycle_command": "sh ../../../../tools/twin_feeds.sh WattsBranch",
+  "pre_cycle_timeout_s": 1800,
+  "state_variables": [],
+  "keep_debug_outputs": false
+ },
+ "observations": {
+  "save_interval": "1hr",
+  "noise_sigma": 0.0,
+  "noise_correlation_time": "6hr"
+ }
+}

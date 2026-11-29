@@ -1,0 +1,16 @@
+{
+ "parameters": {
+  "p_Ksat": 1.11683,
+  "p_Ksat_s": 0.023829696,
+  "p_imp": 0.32871988,
+  "p_Kc": 0.10597193,
+  "p_Kc2": 0.35945542,
+  "p_gwKl": 0.56060334,
+  "p_gwpor": 0.39988461,
+  "p_nch": 0.028088007,
+  "p_fr": 0.79498333,
+  "p_nsSy": 0.0087261425,
+  "p_nsK": 11.809667
+ },
+ "parameter_set": "Watts Branch LM v3b final estimates (-logL -7689.3); calib/WY1819v3_v3LMb/LM_last_accepted.txt. Ensemble: calib/WY1819v3_v4MCMC, steps >= 132: 7543 samples; 200 drawn (seed 1)"
+}

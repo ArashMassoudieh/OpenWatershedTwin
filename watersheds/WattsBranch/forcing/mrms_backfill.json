@@ -1,0 +1,15 @@
+{
+ "units_geojson": "../gis/subcatchments.geojson",
+ "unit_id_field": "id",
+ "weights_file": "mrms_weights.json",
+ "window_days": 30,
+ "mrms_scale": 1.09,
+ "openmeteo": {
+  "forecast_days": 10,
+  "scale": 1.0
+ },
+ "file_pattern": "rain_{id}.csv",
+ "cache_dir": "../../../cache/mrms_WattsBranch",
+ "output_dir": "../../../cache/mrms_history_WattsBranch",
+ "note": "rain history (backfill): mrms_feed.py --config <this> --backfill 2024-10-01 <end> --no-forecast. mrms_scale 1.09: AORC (calibration rain) is 8.9 % above MRMS over Oct 2024-Sep 2025 (tools/mrms_bias.py, r hourly 0.969, daily 0.987, cache/mrms_bias_WattsBranch); set 2026-11-28"
+}
